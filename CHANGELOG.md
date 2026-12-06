@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.24 (2026-12-03)
+
+**新增：包根 `icon.svg`（插件页卡片/列表图标）。**
+
+- 之前宿主读不到任何包图标，插件页一直回落 `PluginArtworkDefault`（青蓝 DS 拼块）。本版补 `icon.svg` + `package.json` 的 `icon: "icon.svg"` + `files` 白名单。
+- 图形：36×36 viewBox，深靛渐变底板（`#4561EE→#324DE2`）+ 白色描边面板、左分栏、两行条目、底部向上 chevron——对齐插件真实语义「列表向上收起，只留 More 行」。
+- 打包校验：`npm pack --dry-run` 确认 `icon.svg` 进 tarball（791 B）。
+- 本次只覆盖 bundle 面（插件页），侧栏内嵌图标与收录站 tile 未动。
+
 ## 0.1.21 (2026-11-27)
 
 **特性：设置页入口行支持上下键调整顺序。**

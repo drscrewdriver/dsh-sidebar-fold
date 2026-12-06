@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="fold-ico-bg" x1="3" y1="3" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4561EE"/>
+      <stop offset="1" stop-color="#324DE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="7.9" fill="url(#fold-ico-bg)"/>
+  <rect x="7.6" y="8.3" width="20.8" height="19.4" rx="3.5" stroke="#ffffff" stroke-width="2.3"/>
+  <path d="M14.4 8.3v19.4" stroke="#ffffff" stroke-width="2.3"/>
+  <path d="M17.8 13.9h7.2M17.8 17.5h7.2" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M17.6 25.6 21 22.2l3.4 3.4" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
