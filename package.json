@@ -48,7 +48,9 @@
     "prepack": "npm run lint && npm run build && node scripts/check-surface-classes.mjs --prefix dshsf && npm run verify",
     "prepublishOnly": "npm run lint && npm run build && npm run verify",
     "hosts:check": "node scripts/sync-hosts.mjs",
-    "hosts:write": "node scripts/sync-hosts.mjs --write"
+    "hosts:write": "node scripts/sync-hosts.mjs --write",
+    "check:version": "node scripts/star-version.mjs --check",
+    "prebuild": "node scripts/star-version.mjs"
   },
   "keywords": [
     "dsh",
