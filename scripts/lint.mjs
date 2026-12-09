@@ -84,8 +84,10 @@ for (const file of clientFiles.filter((f) => !f.endsWith('locales.ts'))) {
 }
 
 // ── rule: file-header — every source file opens with a block comment ──────────
+// Executable scripts may put a shebang on line 1; the header is still required.
 for (const file of [...clientFiles, ...sourceFiles.filter((f) => rel(f).startsWith('scripts/'))]) {
-  if (!read(file).startsWith('/**')) fail('file-header', rel(file), 'does not start with a /** block comment')
+  const body = read(file).replace(/^#![^\n]*\n/, '')
+  if (!body.startsWith('/**')) fail('file-header', rel(file), 'does not start with a /** block comment')
 }
 
 // ── rule: sheet-rule-array — CSS declarations come from arrays, never strings ─
