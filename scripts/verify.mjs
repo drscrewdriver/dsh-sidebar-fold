@@ -50,13 +50,13 @@ for (const name of hostPeerPackages) {
 const peerKeys = Object.keys(pkg?.peerDependencies ?? {}).sort().join(',')
 const expectedKeys = [...hostPeerPackages].sort().join(',')
 if (peerKeys !== expectedKeys) fail.push(`peerDependencies 集合漂移: ${peerKeys || '(空)'} ≠ ${expectedKeys}`)
-// 形状隔离：engines 必须是有界区间（上界 <0.3.0），peer 必须是逐 rc 枚举。
+// 形状隔离：engines 必须是有界区间（上界 <0.4.0-0），peer 必须是逐 rc 枚举。
 for (const [label, value] of [
   ['package.json engines.dsh', pkg?.engines?.dsh],
   ['dsh.plugin.json engines.dsh', manifest?.engines?.dsh],
 ]) {
-  if (typeof value === 'string' && (!value.startsWith('>=') || !value.includes('<0.3.0'))) {
-    fail.push(`${label} 应为 '>=<下限> <0.3.0' 区间记法，实为 ${JSON.stringify(value)}`)
+  if (typeof value === 'string' && (!value.startsWith('>=') || !value.includes('<0.4.0-0'))) {
+    fail.push(`${label} 应为 '>=<下限> <0.4.0-0' 区间记法，实为 ${JSON.stringify(value)}`)
   }
 }
 for (const name of hostPeerPackages) {
