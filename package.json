@@ -40,7 +40,7 @@
   "scripts": {
     "lint": "node scripts/lint.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --experimental-strip-types --no-warnings --test tests/fold.test.ts tests/fold-plan.test.ts tests/order.test.ts tests/order-apply.test.ts tests/settings-drag.test.ts tests/settings-keyboard.test.ts && node scripts/check-bdd-anchors.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/fold.test.ts tests/fold-plan.test.ts tests/order.test.ts tests/order-apply.test.ts tests/settings-drag.test.ts tests/settings-keyboard.test.ts tests/locales.test.ts tests/star-row-copy.test.ts tests/menu-entry.test.ts && node scripts/check-bdd-anchors.mjs",
     "test:coverage": "node --experimental-strip-types --no-warnings --experimental-test-coverage --test tests/fold.test.ts tests/fold-plan.test.ts",
     "build": "node scripts/build-client.mjs",
     "verify": "node scripts/verify.mjs",
