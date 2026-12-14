@@ -178,6 +178,7 @@ const LOCK = join(ROOT, '.git', 'ladder.lock');
 // ---------------------------------------------------------------- helpers
 
 function setVersion(next) {
+  const previous = JSON.parse(readFileSync(pkgPath, 'utf8')).version;
   for (const rel of manifest.versionFiles) {
     const file = join(ROOT, rel);
     if (!existsSync(file)) die(`version file missing: ${rel}`);
@@ -190,6 +191,25 @@ function setVersion(next) {
   const p = JSON.parse(readFileSync(pkgPath, 'utf8'));
   if (p.version !== next) die(`package.json version did not take the bump: ${p.version}`);
   console.log(`version -> ${next} in ${manifest.versionFiles.filter((f) => !f.endsWith('CHANGELOG.md')).join(', ')}`);
+
+  // Free-standing version literals (READMEs, a VERSION constant, a RELEASE note):
+  // rewrite the previous version string in place. The ladder manifest is never a
+  // mention target — its versions are the mapping itself, not a stamp to move.
+  if (previous !== next && previous !== '') {
+    const pattern = new RegExp(`(?<![\\d.])${previous.replace(/\./g, '\\.')}(?![\\d.])`, 'g');
+    const touched = [];
+    for (const rel of manifest.versionMentions ?? []) {
+      if (rel === 'scripts/bdd-ladder.json') die('versionMentions must not include the ladder manifest');
+      const file = join(ROOT, rel);
+      if (!existsSync(file)) die(`version mention file missing: ${rel}`);
+      const text = readFileSync(file, 'utf8');
+      if (!pattern.test(text)) continue;
+      pattern.lastIndex = 0;
+      writeFileSync(file, text.replace(pattern, next), 'utf8');
+      touched.push(rel);
+    }
+    if (touched.length) console.log(`version mentions ${previous} -> ${next}: ${touched.join(', ')}`);
+  }
 
   // Derived literals (STAR_VERSION) must be rewritten here, not left to prepack:
   // publishing happens after the commit, so a prepack-time rewrite would leave a
