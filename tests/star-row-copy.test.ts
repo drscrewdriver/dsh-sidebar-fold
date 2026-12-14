@@ -9,7 +9,14 @@
  */
 import assert from 'node:assert/strict'
 import { beforeEach, describe, it } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { mountStarRow } from '../src/client/star-row-copy.ts'
+
+// The generated STAR_VERSION is stamped from package.json by scripts/star-version.mjs,
+// so the row is compared against the shipped version rather than a pinned literal.
+const pkgVersion = (
+  JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }
+).version
 
 interface FakeNode {
   tagName: string
@@ -166,7 +173,7 @@ describe('mountStarRow', () => {
     assert.equal(row.className, 'dsh-star-foot')
     assert.equal(row.children.length, 2, 'two footer lines')
     const body = text(row)
-    assert.ok(body.includes('v0.1.27'), 'the version stamp leads the row')
+    assert.ok(body.includes('v' + pkgVersion), `the version stamp leads the row (expected v${pkgVersion})`)
     assert.ok(body.includes('觉得好用？'), 'the zh ask sentence is used')
     assert.ok(body.includes('去 GitHub 点个 Star'), 'star action copy')
     assert.ok(body.includes('我已支持'), 'support action copy')
