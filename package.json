@@ -23,7 +23,8 @@
     "README.md",
     "CHANGELOG.md",
     "README.zh.md",
-    "README.pt.md"
+    "README.pt.md",
+    "bdd"
   ],
   "dsh": {
     "bundle": {
@@ -39,7 +40,7 @@
   "scripts": {
     "lint": "node scripts/lint.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --experimental-strip-types --no-warnings --test tests/fold.test.ts tests/fold-plan.test.ts tests/order.test.ts tests/order-apply.test.ts tests/settings-drag.test.ts tests/settings-keyboard.test.ts",
+    "test": "node --experimental-strip-types --no-warnings --test tests/fold.test.ts tests/fold-plan.test.ts tests/order.test.ts tests/order-apply.test.ts tests/settings-drag.test.ts tests/settings-keyboard.test.ts tests/bdd-anchors.test.ts",
     "test:coverage": "node --experimental-strip-types --no-warnings --experimental-test-coverage --test tests/fold.test.ts tests/fold-plan.test.ts",
     "build": "node scripts/build-client.mjs",
     "verify": "node scripts/verify.mjs",
@@ -50,7 +51,10 @@
     "hosts:check": "node scripts/sync-hosts.mjs",
     "hosts:write": "node scripts/sync-hosts.mjs --write",
     "check:version": "node scripts/star-version.mjs --check",
-    "prebuild": "node scripts/star-version.mjs"
+    "prebuild": "node scripts/star-version.mjs",
+    "bdd:gen": "node scripts/gen-bdd-shadow.mjs --write",
+    "bdd:check": "node scripts/gen-bdd-shadow.mjs --check",
+    "test:shadow": "node scripts/test-shadow.mjs --check"
   },
   "keywords": [
     "dsh",
