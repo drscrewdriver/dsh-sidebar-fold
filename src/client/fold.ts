@@ -27,6 +27,7 @@ import {
   STYLE_TAG_ID,
   type AlignMode,
 } from './constants.ts'
+import { hostLine } from './host-line.ts'
 import { pickDictionary } from './locales.ts'
 
 /** Minimal DOM surface we touch — keeps the tests free of a DOM dependency. */
@@ -954,6 +955,11 @@ function clearOrder(): void {
  */
 function applyFold(): void {
   if (mount === null) return
+  // Which panel-row line this host is on gates the trailing-slot rules. Written
+  // before the plan can early-return, so a nav with nothing to fold still carries
+  // a fresh mark (and only on change: every write triggers the rescan).
+  const line = hostLine(mount.nav)
+  if (mount.nav.getAttribute(ATTR.host) !== line) mount.nav.setAttribute(ATTR.host, line)
   const rows = rowsOf(mount.nav)
   const plan = planFold(rows, config.keepLabels, config.hideLabels, currentFolded(), isRail(mount.nav))
   if (plan === null) return
@@ -1079,6 +1085,7 @@ function unmount(): void {
   ;(toggle as HTMLElement).remove()
   nav.removeAttribute(ATTR.state)
   nav.removeAttribute(ATTR.align)
+  nav.removeAttribute(ATTR.host)
   header.removeAttribute(ATTR.header)
   for (const row of Array.from(nav.querySelectorAll?.(`[${ATTR.folded}]`) ?? []) as ElementLike[]) {
     row.removeAttribute(ATTR.folded)
@@ -1146,10 +1153,12 @@ export function rescan(): boolean {
  */
 function sweep(): void {
   for (const node of Array.from(document.querySelectorAll(`.${CLS.toggle}[${ATTR.own}]`))) node.remove()
-  for (const nav of Array.from(document.querySelectorAll(`[${ATTR.header}], [${ATTR.state}], [${ATTR.align}]`)) as ElementLike[]) {
+  const marks = `[${ATTR.header}], [${ATTR.state}], [${ATTR.align}], [${ATTR.host}]`
+  for (const nav of Array.from(document.querySelectorAll(marks)) as ElementLike[]) {
     nav.removeAttribute(ATTR.header)
     nav.removeAttribute(ATTR.state)
     nav.removeAttribute(ATTR.align)
+    nav.removeAttribute(ATTR.host)
   }
   for (const row of Array.from(document.querySelectorAll(`[${ATTR.folded}]`)) as ElementLike[]) {
     row.removeAttribute(ATTR.folded)

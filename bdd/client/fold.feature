@@ -5,7 +5,7 @@
 # @bdd-anchor: RowLike
 # @bdd-anchor: isKept
 # @bdd-anchor: isFixedLabel
-# @bdd-hash: 9fd191848e11
+# @bdd-hash: 949509f646ba
 
 Feature: client/fold
   作为本仓维护者
