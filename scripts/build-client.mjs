@@ -25,7 +25,7 @@ const outFile = join(root, 'lib', 'client.js')
 const packageName = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')).name
 
 /** Concatenation order: leaf modules first, entry last. */
-const MODULES = ['constants.ts', 'locales.ts', 'fold.ts', 'star-row-copy.ts', 'settings-card.ts', 'menu-entry.ts', 'index.ts']
+const MODULES = ['constants.ts', 'locales.ts', 'host-line.ts', 'fold.ts', 'star-row-copy.ts', 'settings-card.ts', 'menu-entry.ts', 'index.ts']
 
 /**
  * Shared modules the host's module table serves into every browser half.

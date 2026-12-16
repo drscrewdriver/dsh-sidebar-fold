@@ -5,7 +5,7 @@
 # @bdd-anchor: ALIGN_MODES
 # @bdd-anchor: AlignMode
 # @bdd-anchor: ATTR
-# @bdd-hash: 8449f1f0ad81
+# @bdd-hash: b3ab931f04a7
 
 Feature: client/constants
   作为本仓维护者

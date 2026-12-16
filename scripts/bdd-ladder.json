@@ -5,8 +5,8 @@
   "package": "dsh-sidebar-fold",
   "baseVersion": "0.1.25",
   "from": "0.1.26",
-  "to": "0.1.33",
-  "totalSlices": 8,
+  "to": "0.1.34",
+  "totalSlices": 9,
   "versionFiles": [
     "package.json",
     "dsh.plugin.json",
@@ -120,6 +120,18 @@
       "published": {
         "rc": true,
         "release": true
+      }
+    },
+    {
+      "index": 9,
+      "src": "src/client/host-line.ts",
+      "mirror": "bdd/client/host-line.feature",
+      "version": "0.1.34",
+      "rcVersion": "0.1.34-rc.1",
+      "type": "B",
+      "published": {
+        "rc": false,
+        "release": false
       }
     }
   ]

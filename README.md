@@ -85,6 +85,12 @@ path; a host without that service falls back to selecting the Plugins panel.
 | Entry order | Drag a row onto another row (in the sidebar or in this card) to reorder; stored in the config, kept across reloads and repaints, the “More” row stays last | host DOM order |
 | Entries (one per row) | **Show** = always visible; **Fold** = may be folded (default); **Hide in More** = move it into the host's “More” menu | Fold |
 
+Alignment is written as `justify-content` on the host's row buttons. From host 0.2.3 on
+each row also carries a trailing content slot whose `margin-left:auto` would swallow the
+free space that centring/right alignment needs, so the plugin clears that auto margin and
+its reserved width for those two modes (the slot itself is never hidden, and real content
+still shows).
+
 The row list is read from the DOM at open time, so a panel installed later shows up
 without editing anything. When every row is set to Show the toggle dims itself and
 reports `aria-disabled="true"` instead of flipping an arrow over an unchanged list.

@@ -68,6 +68,8 @@ export const ATTR = Object.freeze({
   own: 'data-dshsf-own',
   /** On the nav: row-content alignment (`start` | `center` | `end`). */
   align: 'data-dshsf-align',
+  /** On the nav: the host's panel-row line (`trailing` | `legacy`), which gates the trailing-slot rules. */
+  host: 'data-dshsf-host',
   /** On the toggle: the folded group holds the panel the user is looking at. */
   activeInside: 'data-dshsf-active-inside',
   /** On a panel row we have wired for HTML5 drag-and-drop reordering. */
@@ -95,6 +97,17 @@ export const SEL = Object.freeze({
    * mark has to land on this wrapper when it exists.
    */
   panelEntry: 'div[class*="_panelEntry"]',
+  /**
+   * The wide row wrapper (`_panelEntry` plus `_panelEntryWide`). A 36px rail's
+   * entries never carry the wide modifier, so rules scoped here leave the rail's
+   * absolutely positioned badges untouched.
+   */
+  panelEntryWide: 'div[class*="_panelEntryWide"]',
+  /**
+   * The host's per-row trailing span: rendered unconditionally inside the row
+   * button from 0.2.3-alpha.1 on, with or without an occupant.
+   */
+  panelTrailing: '[class*="_panelTrailing"]',
   /** The host's own "unpin" control inside a row — rendered at the wide width only. */
   panelUnpin: 'button[class*="_panelUnpin"]',
   /** The "pin back" control inside the portalled "More" list (0.2.2 on). */
@@ -165,6 +178,27 @@ export const SHEET = [
   // more specific than the host rule, so no `!important` is needed.
   rule(`[${ATTR.align}="center"] ${SEL.panelEntry} ${SEL.panelRow}`, [
     'padding-right: calc(var(--dsh-sidebar-row-padding, 12px) - var(--dsh-sidebar-paint-inset, 3px))',
+  ]),
+  // 0.2.3-alpha.1 gives every row an unconditional `_panelTrailing` whose
+  // `margin-left:auto` swallows the free space the alignment rules above need;
+  // on wide rows (a device query, not a hover state) it also reserves 31px. The
+  // span cannot be detected by an emptiness pseudo-class: from alpha.3 on even an
+  // empty list renders a `display:contents` outlet anchor inside it, so the fix is
+  // unconditional (clear both the auto margin and the reserved width) and scoped
+  // to `_panelEntryWide`, which a 36px rail lacks.
+  rule(`[${ATTR.host}="trailing"][${ATTR.align}="center"] ${SEL.panelEntryWide} ${SEL.panelRow} ${SEL.panelTrailing}`, [
+    'margin-left:0',
+    'min-width:0',
+  ]),
+  rule(`[${ATTR.host}="trailing"][${ATTR.align}="end"] ${SEL.panelEntryWide} ${SEL.panelRow} ${SEL.panelTrailing}`, [
+    'margin-left:0',
+    'min-width:0',
+  ]),
+  // 0.2.2 kept a 38px right gutter for the row's own unpin control; the same
+  // device query narrowed it to 7px, so at `end` the label runs under the 28px
+  // unpin that appears on hover. Pin the shipped geometry back (28 + 10).
+  rule(`[${ATTR.host}="trailing"][${ATTR.align}="end"] ${SEL.panelEntryWide} ${SEL.panelRow}`, [
+    `padding-right:${TOGGLE_PX + 10}px`,
   ]),
   rule(`.${CLS.toggle}`, [
     'position:absolute',

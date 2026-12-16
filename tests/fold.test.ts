@@ -21,6 +21,8 @@ import {
   stateOf,
   type RowLike,
 } from '../src/client/fold.ts'
+import { SHEET } from '../src/client/constants.ts'
+import { TRAILING_SINCE, hostLine, isTrailingHost, readHostVersion } from '../src/client/host-line.ts'
 
 /** A row stub carrying only what the fold reads. */
 function row(label: string, options: { haspopup?: string; title?: string } = {}): RowLike {
@@ -253,5 +255,182 @@ describe('foldTarget：折叠标记落在谁身上（issue #2）', () => {
     // Older test doubles only implement the attribute faces; the seam must not throw.
     const bare = row('上下文洞察')
     assert.equal(foldTarget(bare), bare)
+  })
+})
+
+describe('isTrailingHost：行尾内容槽的版本阈值', () => {
+  it('记下首个带 trailing span 的宿主版本', () => {
+    assert.equal(TRAILING_SINCE, '0.2.3-alpha.1')
+  })
+
+  it('把阈值之前的每一档都判成 legacy', () => {
+    for (const version of ['0.2.1-rc.3', '0.2.2', '0.2.2-rc.5', '0.2.3-alpha.0']) {
+      assert.equal(isTrailingHost(version), false, version)
+    }
+  })
+
+  it('把阈值当档及之后都判成 trailing', () => {
+    const versions = [
+      '0.2.3-alpha.1',
+      '0.2.3-alpha.2',
+      '0.2.3-beta.1',
+      '0.2.3-rc.1',
+      '0.2.3',
+      '0.3.0-alpha.1',
+      '0.3.0-rc.2',
+    ]
+    for (const version of versions) assert.equal(isTrailingHost(version), true, version)
+  })
+
+  it('接受 v 前缀并忽略 build 元数据', () => {
+    assert.equal(isTrailingHost('v0.3.0-rc.2'), true)
+    assert.equal(isTrailingHost('0.3.0-rc.2+build.7'), true)
+    assert.equal(isTrailingHost('0.2.3-alpha.1+sha.abc'), true)
+    assert.equal(isTrailingHost('v0.2.2-rc.5'), false)
+  })
+
+  it('按 semver 排序预发布号，而不是按字符串', () => {
+    assert.equal(isTrailingHost('0.2.3-alpha.9'), true)
+    assert.equal(isTrailingHost('0.2.3-alpha'), false, '较短的预发布号更旧：alpha < alpha.1')
+    assert.equal(isTrailingHost('0.2.3-beta.0'), true)
+  })
+
+  it('缺版本或不可解析时绝不猜', () => {
+    for (const version of ['', '   ', null, undefined, 'garbage', '0.2', '0.2.3.4', 'v', 'release-0.2.3']) {
+      assert.equal(isTrailingHost(version), false, String(version))
+    }
+  })
+})
+
+describe('readHostVersion：读宿主 boot graph 的发布标签', () => {
+  /** Run `body` with `globalThis.window` replaced, then put the real global back. */
+  function withWindow(value: unknown, body: () => void): void {
+    const scope = globalThis as unknown as Record<string, unknown>
+    const had = 'window' in scope
+    const previous = scope.window
+    scope.window = value
+    try {
+      body()
+    } finally {
+      if (had) scope.window = previous
+      else delete scope.window
+    }
+  }
+
+  it('读到 __DSH_BOOT__.release.version', () => {
+    withWindow({ __DSH_BOOT__: { release: { version: '0.3.0-rc.2' } } }, () => {
+      assert.equal(readHostVersion(), '0.3.0-rc.2')
+    })
+  })
+
+  it('release 缺失、版本非字符串或空串时返回 null', () => {
+    withWindow({ __DSH_BOOT__: {} }, () => assert.equal(readHostVersion(), null))
+    withWindow({ __DSH_BOOT__: { release: {} } }, () => assert.equal(readHostVersion(), null))
+    withWindow({ __DSH_BOOT__: { release: { version: 42 } } }, () => assert.equal(readHostVersion(), null))
+    withWindow({ __DSH_BOOT__: { release: { version: '  ' } } }, () => assert.equal(readHostVersion(), null))
+  })
+
+  it('没有 window / 没有 boot graph 时返回 null 且不抛', () => {
+    withWindow(undefined, () => assert.equal(readHostVersion(), null))
+    withWindow({}, () => assert.equal(readHostVersion(), null))
+  })
+
+  it('stub 之后把 globalThis.window 还原', () => {
+    withWindow({ __DSH_BOOT__: { release: { version: '0.3.0-rc.2' } } }, () => {})
+    assert.equal('window' in (globalThis as unknown as Record<string, unknown>), false)
+  })
+})
+
+describe('hostLine：结构优先，版本兜底', () => {
+  /** A nav stub answering the one query `hostLine` makes. */
+  const nav = (hasTrailing: boolean) => ({
+    querySelector: (selector: string) => (hasTrailing && selector.includes('_panelTrailing') ? {} : null),
+  })
+
+  it('DOM 有 trailing span 即判 trailing，哪怕版本很旧（回补移植）', () => {
+    const scope = globalThis as unknown as Record<string, unknown>
+    const had = 'window' in scope
+    const previous = scope.window
+    scope.window = { __DSH_BOOT__: { release: { version: '0.2.2-rc.5' } } }
+    try {
+      assert.equal(hostLine(nav(true)), 'trailing')
+    } finally {
+      if (had) scope.window = previous
+      else delete scope.window
+    }
+  })
+
+  it('DOM 无 span 但版本在阈值之后时判 trailing（版本兜前）', () => {
+    const scope = globalThis as unknown as Record<string, unknown>
+    const had = 'window' in scope
+    const previous = scope.window
+    scope.window = { __DSH_BOOT__: { release: { version: '0.3.0-rc.2' } } }
+    try {
+      assert.equal(hostLine(nav(false)), 'trailing')
+    } finally {
+      if (had) scope.window = previous
+      else delete scope.window
+    }
+  })
+
+  it('DOM 无 span 且版本在阈值之前时判 legacy', () => {
+    const scope = globalThis as unknown as Record<string, unknown>
+    const had = 'window' in scope
+    const previous = scope.window
+    scope.window = { __DSH_BOOT__: { release: { version: '0.2.2-rc.5' } } }
+    try {
+      assert.equal(hostLine(nav(false)), 'legacy')
+    } finally {
+      if (had) scope.window = previous
+      else delete scope.window
+    }
+  })
+
+  it('无 nav（node 环境）时只看版本，不抛', () => {
+    assert.equal(hostLine(), 'legacy')
+    assert.equal(hostLine(null), 'legacy')
+    assert.equal(hostLine(undefined), 'legacy')
+  })
+
+  it('querySelector 抛错时退回版本判定，不把异常抛给调用方', () => {
+    const throwing = { querySelector: () => { throw new Error('detached') } }
+    assert.equal(hostLine(throwing), 'legacy')
+  })
+})
+
+describe('SHEET：行尾内容槽的补偿规则（0.2.3+）', () => {
+  /**
+   * The whole `selector{decls}` block for one selector. The selector must end in
+   * `{`: the end-alignment padding rule is a prefix of the end trailing rule, and a
+   * plain `indexOf` would hand back the longer one.
+   */
+  function ruleFor(selector: string): string {
+    const start = SHEET.indexOf(`${selector}{`)
+    assert.ok(start >= 0, `缺少规则：${selector}`)
+    const close = SHEET.indexOf('}', start)
+    return SHEET.slice(start, close + 1)
+  }
+
+  it('中心档把 trailing 的 auto margin 与 31px 保留位一起清掉', () => {
+    const block = ruleFor('[data-dshsf-host="trailing"][data-dshsf-align="center"] div[class*="_panelEntryWide"] button[class*="_panelRow"] [class*="_panelTrailing"]')
+    assert.match(block, /margin-left:0/)
+    assert.match(block, /min-width:0/)
+  })
+
+  it('右对齐档同样清零，否则内容离行尾多 31px', () => {
+    const block = ruleFor('[data-dshsf-host="trailing"][data-dshsf-align="end"] div[class*="_panelEntryWide"] button[class*="_panelRow"] [class*="_panelTrailing"]')
+    assert.match(block, /margin-left:0/)
+    assert.match(block, /min-width:0/)
+  })
+
+  it('右对齐档把宽栏行的右内边距钉回宿主的 38px', () => {
+    const block = ruleFor('[data-dshsf-host="trailing"][data-dshsf-align="end"] div[class*="_panelEntryWide"] button[class*="_panelRow"]')
+    assert.match(block, /padding-right:38px/)
+    assert.match(block, /_panelEntryWide/)
+  })
+
+  it('不用 :empty 判空（alpha.3 起 outlet 锚使该选择器永不命中）', () => {
+    assert.equal(SHEET.includes(':empty'), false)
+    assert.equal(SHEET.includes('_panelTrailing:empty'), false)
   })
 })
