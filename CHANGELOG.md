@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.34-rc.1 — 2026-12-16
+
+- 预发布：BDD 镜像 `bdd/client/host-line.feature` 与本切片同 commit；正式版为同构建双发。
+
 ## 0.1.33 — 2026-12-14
 
 - B 切片：BDD 镜像 `bdd/index.feature` 对应 `src/index.js`；本版无额外内容提交。
