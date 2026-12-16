@@ -54,7 +54,7 @@ export const supportedHosts = Object.freeze([
   // rc.3→rc.4 的 packages/client 是纯版本号 bump，rc.5 只改
   // ui-settings-web-search 的搜索页文案与 AUTO 项——侧栏 DOM 锚点零变更。
   '0.2.2-rc.4', '0.2.2-rc.5',
-  '0.3.0-alpha.1', '0.3.0-rc.1',
+  '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2',
 ])
 
 /** peerDependencies 共用的枚举串（精确枚举无暗坑，逐 rc 单列）。 */

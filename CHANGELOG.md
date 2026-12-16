@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.35 — 2026-12-16
+
+- 宿主 0.3.0-rc.2：`scripts/hosts.mjs` 枚举追加 `0.3.0-rc.2`（`dsh-client-ui-settings` peer 与 engines.dsh 由 sync-hosts 重生成），`npm run hosts:check` 0 漂移。
+
 ## 0.1.34 — 2026-12-16
 
 - B 切片：BDD 镜像 `bdd/client/host-line.feature` 对应 `src/client/host-line.ts`；本版无额外内容提交。
