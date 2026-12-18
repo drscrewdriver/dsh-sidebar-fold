@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.35-rc.1 — 2026-12-18
+
+- 预发布补发：基于 `0.1.35` 发布提交补出 `0.1.35-rc.1`，代码与 `0.1.35` 相同，仅版本号与 CHANGELOG 不同。
+
 ## 0.1.35 — 2026-12-16
 
 - 宿主 0.3.0-rc.2：`scripts/hosts.mjs` 枚举追加 `0.3.0-rc.2`（`dsh-client-ui-settings` peer 与 engines.dsh 由 sync-hosts 重生成），`npm run hosts:check` 0 漂移。
