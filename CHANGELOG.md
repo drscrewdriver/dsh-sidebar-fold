@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.26-rc.2 — 2026-12-18
+
+- 预发布重发：基于细化后的 `0.1.26` 发布提交重出 `0.1.26-rc.2`，代码与 `0.1.26` 相同，仅版本号与 CHANGELOG 不同。
+
 ## 0.1.26 — 2026-12-14
 
 - B 切片：BDD 镜像 `bdd/client/constants.feature` 对应 `src/client/constants.ts`；本版无额外内容提交。
