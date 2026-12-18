@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.34-rc.2 — 2026-12-18
+
+- 预发布重发：基于细化后的 `0.1.34` 发布提交重出 `0.1.34-rc.2`，代码与 `0.1.34` 相同，仅版本号与 CHANGELOG 不同。
+
 ## 0.1.34 — 2026-12-16
 
 - B 切片：BDD 镜像 `bdd/client/host-line.feature` 对应 `src/client/host-line.ts`；本版无额外内容提交。
