@@ -23,7 +23,8 @@
     "README.md",
     "CHANGELOG.md",
     "README.zh.md",
-    "README.pt.md"
+    "README.pt.md",
+    "bdd"
   ],
   "dsh": {
     "bundle": {
@@ -50,7 +51,9 @@
     "hosts:check": "node scripts/sync-hosts.mjs",
     "hosts:write": "node scripts/sync-hosts.mjs --write",
     "check:version": "node scripts/star-version.mjs --check",
-    "prebuild": "node scripts/star-version.mjs"
+    "prebuild": "node scripts/star-version.mjs",
+    "bdd:gen": "node scripts/gen-bdd-shadow.mjs --write",
+    "bdd:check": "node scripts/gen-bdd-shadow.mjs --check"
   },
   "keywords": [
     "dsh",
