@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.36-rc.2 (2026-12-27)
+
+- **修正 rc.1 的 prepack 验证失败**：`scripts/verify.mjs` 仍断言 engines 上界 `<0.4.0-0`，`npm publish` 的 prepack `verify` 报错，rc.1 从未上 npm；改为 `<0.5.0-0` 后换号 rc.2 重发。
+
 ## 0.1.36-rc.1 (2026-12-27)
 
 - **DSH 0.4.0 适配（rc 预发布）**：`engines.dsh` 与 `@deepseek-ai/dsh-*` peer 上界抬到 `<0.5.0-0`；0.4.0 枚举追加到 peer 清单，scripts/hosts.mjs 单源同步。
