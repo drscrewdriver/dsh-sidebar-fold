@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.36-rc.2 (2026-12-27)
+## 0.1.36 (2026-12-27)
+
+**正式版**：与 `0.1.36-rc.2` 同构建转正（代码一致，经 rc 通道验证）。
 
 - **修正 rc.1 的 prepack 验证失败**：`scripts/verify.mjs` 仍断言 engines 上界 `<0.4.0-0`，`npm publish` 的 prepack `verify` 报错，rc.1 从未上 npm；改为 `<0.5.0-0` 后换号 rc.2 重发。
 
