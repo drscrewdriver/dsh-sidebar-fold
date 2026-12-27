@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.36-rc.1 (2026-12-27)
+
+- **DSH 0.4.0 适配（rc 预发布）**：`engines.dsh` 与 `@deepseek-ai/dsh-*` peer 上界抬到 `<0.5.0-0`；0.4.0 枚举追加到 peer 清单，scripts/hosts.mjs 单源同步。
+
 ## 0.1.35 — 2026-12-16
 
 - 宿主 0.3.0-rc.2：`scripts/hosts.mjs` 枚举追加 `0.3.0-rc.2`（`dsh-client-ui-settings` peer 与 engines.dsh 由 sync-hosts 重生成），`npm run hosts:check` 0 漂移。
